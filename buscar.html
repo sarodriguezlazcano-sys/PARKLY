@@ -1,650 +1,407 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Buscar estacionamientos | PARKLY</title>
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-    <style>
-        :root {
-            --verde: #39865D;
-            --verde-oscuro: #246344;
-            --azul: #142B45;
-            --azul-claro: #E5F0F8;
-            --fondo: #F6F9F7;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: var(--fondo);
-            color: var(--azul);
-        }
-
-        /* NAVBAR */
-
-        .navbar {
-            background: white;
-            padding: 15px 0;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-        }
-
-        .navbar-brand {
-            font-size: 27px;
-            font-weight: bold;
-            color: var(--verde) !important;
-        }
-
-        .navbar-brand i {
-            color: var(--azul);
-        }
-
-        .nav-link {
-            color: var(--azul) !important;
-            font-weight: 600;
-            margin: 0 8px;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--verde) !important;
-        }
-
-        .btn-parkly {
-            background: var(--verde);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 11px 20px;
-            font-weight: bold;
-        }
-
-        .btn-parkly:hover {
-            background: var(--verde-oscuro);
-            color: white;
-        }
-
-        /* ENCABEZADO */
-
-        .page-header {
-            background: linear-gradient(120deg, #E5F0F8, #F6F9F7);
-            padding: 55px 0;
-        }
-
-        .page-header h1 {
-            font-size: clamp(32px, 5vw, 45px);
-            font-weight: 800;
-        }
-
-        .page-header p {
-            color: #647487;
-            font-size: 17px;
-        }
-
-        /* BUSCADOR */
-
-        .search-panel {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 6px 22px rgba(0,0,0,0.06);
-            margin-top: -25px;
-            position: relative;
-        }
-
-        .form-label {
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .form-control,
-        .form-select {
-            padding: 11px;
-            border-radius: 8px;
-        }
-
-        /* RESULTADOS */
-
-        .section-title {
-            font-weight: 800;
-        }
-
-        .parking-card {
-            background: white;
-            border: none;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 18px rgba(0,0,0,0.05);
-            height: 100%;
-            transition: 0.3s;
-        }
-
-        .parking-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.09);
-        }
-
-        .parking-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .parking-card .card-body {
-            padding: 22px;
-        }
-
-        .parking-card h5 {
-            font-weight: bold;
-        }
-
-        .parking-info {
-            color: #718096;
-            font-size: 14px;
-            margin-bottom: 9px;
-        }
-
-        .parking-info i {
-            color: var(--verde);
-            margin-right: 6px;
-        }
-
-        .price {
-            color: var(--verde);
-            font-size: 21px;
-            font-weight: bold;
-        }
-
-        .tag {
-            background: var(--azul-claro);
-            color: var(--azul);
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        /* FILTROS */
-
-        .filter-box {
-            background: white;
-            border-radius: 15px;
-            padding: 23px;
-            box-shadow: 0 5px 18px rgba(0,0,0,0.04);
-        }
-
-        .filter-box h5 {
-            font-weight: bold;
-        }
-
-        .filter-box label {
-            font-size: 14px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: #10243A;
-            color: white;
-            padding: 40px 0 20px;
-            margin-top: 70px;
-        }
-
-        footer p {
-            color: #C7D7E5;
-        }
-
-        footer a {
-            color: #C7D7E5;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: white;
-        }
-
-        @media (max-width: 768px) {
-            .page-header {
-                padding: 40px 0;
-            }
-        }
-    </style>
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
 
-    <nav class="navbar navbar-expand-lg sticky-top">
-        <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <i class="bi bi-p-square-fill"></i> PARKLY
+        </a>
 
-            <a class="navbar-brand" href="index.html">
-                <i class="bi bi-p-circle-fill"></i> PARKLY
-            </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
 
-            <div class="collapse navbar-collapse" id="menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Inicio</a>
+                </li>
 
-                <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link active" href="buscar.html">Buscar</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Inicio</a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="eventos.html">Eventos</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link active" href="buscar.html">Buscar</a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="comparar.html">Comparar</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="eventos.html">Eventos</a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="estacionamientos.html">Estacionamientos</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="comparar.html">Comparar</a>
-                    </li>
+                <li class="nav-item">
+                    <a href="estacionamientos.html" class="btn btn-parkly ms-lg-2">
+                        Reservar
+                    </a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="estacionamientos.html">Estacionamientos</a>
-                    </li>
+            </ul>
+        </div>
+    </div>
+</nav>
 
-                    <li class="nav-item ms-lg-3">
-                        <a href="estacionamientos.html" class="btn btn-parkly">
-                            Reservar <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </li>
+<!-- HERO -->
+<header class="hero">
+    <div class="container">
+        <div class="row align-items-center">
 
-                </ul>
+            <div class="col-lg-8">
+                <span class="badge bg-light text-success mb-3">
+                    Búsqueda PARKLY
+                </span>
+
+                <h1 class="display-4 fw-bold">
+                    Encuentra dónde estacionarte.
+                </h1>
+
+                <p class="lead mt-3">
+                    Explora diferentes opciones de estacionamiento,
+                    consulta sus características y encuentra una alternativa
+                    que se adapte a tus necesidades.
+                </p>
+
+                <a href="#resultados" class="btn btn-parkly mt-3">
+                    Explorar opciones
+                    <i class="bi bi-arrow-down"></i>
+                </a>
             </div>
-        </div>
-    </nav>
 
-
-    <!-- ENCABEZADO -->
-
-    <section class="page-header">
-        <div class="container">
-
-            <span class="badge rounded-pill text-bg-success mb-3">
-                ENCUENTRA TU ESPACIO
-            </span>
-
-            <h1>Busca tu próximo estacionamiento</h1>
-
-            <p class="mt-3">
-                Explora diferentes opciones, consulta sus características
-                y encuentra el lugar ideal para tu automóvil.
-            </p>
+            <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                <i class="bi bi-geo-alt display-1"></i>
+                <h4 class="mt-3">Tu destino, más cerca.</h4>
+            </div>
 
         </div>
-    </section>
+    </div>
+</header>
 
+<!-- BUSCADOR -->
+<section class="container search-section">
+    <div class="search-box">
 
-    <!-- BUSCADOR -->
+        <h3 class="fw-bold mb-4">
+            <i class="bi bi-search text-success"></i>
+            Busca tu estacionamiento
+        </h3>
 
-    <section class="container">
+        <form id="formBusqueda">
+            <div class="row g-3">
 
-        <div class="search-panel">
-
-            <h5 class="fw-bold mb-4">
-                <i class="bi bi-search text-success"></i>
-                ¿Dónde quieres estacionarte?
-            </h5>
-
-            <form id="searchForm">
-
-                <div class="row g-3 align-items-end">
-
-                    <div class="col-md-4">
-                        <label class="form-label">Ubicación o destino</label>
-                        <input type="text" class="form-control"
-                            id="location"
-                            placeholder="Ej. Centro comercial, estadio...">
-                    </div>
-
-                    <div class="col-md-2">
-                        <label class="form-label">Fecha</label>
-                        <input type="date" class="form-control" id="date">
-                    </div>
-
-                    <div class="col-md-2">
-                        <label class="form-label">Horario</label>
-                        <input type="time" class="form-control" id="time">
-                    </div>
-
-                    <div class="col-md-2">
-                        <label class="form-label">Precio máximo</label>
-                        <select class="form-select" id="maxPrice">
-                            <option value="1000">Sin límite</option>
-                            <option value="50">$50 MXN</option>
-                            <option value="100">$100 MXN</option>
-                            <option value="150">$150 MXN</option>
-                            <option value="200">$200 MXN</option>
-                        </select>
-                    </div>
-
-                    <div class="col-md-2">
-                        <button type="submit" class="btn btn-parkly w-100">
-                            Buscar <i class="bi bi-search"></i>
-                        </button>
-                    </div>
-
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Ubicación</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="ubicacion"
+                        placeholder="Ej. Zona Centro">
                 </div>
 
-            </form>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Fecha</label>
+                    <input type="date" class="form-control" id="fechaBusqueda">
+                </div>
 
+                <div class="col-md-2">
+                    <label class="form-label fw-bold">Hora</label>
+                    <input type="time" class="form-control" id="horaBusqueda">
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-parkly w-100">
+                        Buscar
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+        <p class="small text-secondary mt-3 mb-0">
+            <i class="bi bi-info-circle"></i>
+            La búsqueda utiliza estacionamientos de ejemplo.
+        </p>
+
+    </div>
+</section>
+
+<!-- RESULTADOS Y FILTROS -->
+<section class="py-5" id="resultados">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-title">Estacionamientos disponibles en el catálogo</h2>
+            <p class="text-secondary">
+                Utiliza los filtros para encontrar la opción que buscas.
+            </p>
         </div>
-
-    </section>
-
-
-    <!-- CONTENIDO PRINCIPAL -->
-
-    <section class="container py-5">
 
         <div class="row g-4">
 
-            <!-- FILTROS LATERALES -->
+            <!-- FILTROS -->
+            <div class="col-lg-3">
+                <div class="search-box">
 
-            <aside class="col-lg-3">
-
-                <div class="filter-box">
-
-                    <h5 class="mb-4">
+                    <h4 class="fw-bold mb-4">
                         <i class="bi bi-sliders text-success"></i>
                         Filtros
-                    </h5>
+                    </h4>
 
-                    <h6 class="fw-bold">Tipo de estacionamiento</h6>
-
-                    <div class="form-check mb-2">
-                        <input class="form-check-input filter-type"
-                            type="checkbox" value="techado" id="techado">
-                        <label class="form-check-label" for="techado">
-                            Techado
-                        </label>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Precio máximo por hora</label>
+                        <select class="form-select" id="filtroPrecio">
+                            <option value="100">Todos los precios</option>
+                            <option value="30">$30 MXN</option>
+                            <option value="40">$40 MXN</option>
+                            <option value="60">$60 MXN</option>
+                            <option value="80">$80 MXN</option>
+                        </select>
                     </div>
 
-                    <div class="form-check mb-2">
-                        <input class="form-check-input filter-type"
-                            type="checkbox" value="abierto" id="abierto">
-                        <label class="form-check-label" for="abierto">
-                            Al aire libre
-                        </label>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Tipo de estacionamiento</label>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="tipo" id="todos" value="todos" checked>
+                            <label class="form-check-label" for="todos">Todos</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="tipo" id="techado" value="techado">
+                            <label class="form-check-label" for="techado">Techado</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="tipo" id="aireLibre" value="aire libre">
+                            <label class="form-check-label" for="aireLibre">Aire libre</label>
+                        </div>
                     </div>
 
-                    <hr>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Servicios</label>
 
-                    <h6 class="fw-bold">Servicios</h6>
+                        <div class="form-check">
+                            <input class="form-check-input filtro-servicio" type="checkbox" value="seguridad" id="seguridad">
+                            <label class="form-check-label" for="seguridad">Seguridad</label>
+                        </div>
 
-                    <div class="form-check mb-2">
-                        <input class="form-check-input filter-service"
-                            type="checkbox" value="seguridad" id="seguridad">
-                        <label class="form-check-label" for="seguridad">
-                            Seguridad
-                        </label>
+                        <div class="form-check">
+                            <input class="form-check-input filtro-servicio" type="checkbox" value="camaras" id="camaras">
+                            <label class="form-check-label" for="camaras">Cámaras</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input filtro-servicio" type="checkbox" value="accesibilidad" id="accesibilidad">
+                            <label class="form-check-label" for="accesibilidad">Accesibilidad</label>
+                        </div>
                     </div>
 
-                    <div class="form-check mb-2">
-                        <input class="form-check-input filter-service"
-                            type="checkbox" value="camaras" id="camaras">
-                        <label class="form-check-label" for="camaras">
-                            Cámaras
-                        </label>
-                    </div>
+                    <button class="btn btn-parkly w-100" id="aplicarFiltros" type="button">
+                        Aplicar filtros
+                    </button>
 
-                    <div class="form-check mb-2">
-                        <input class="form-check-input filter-service"
-                            type="checkbox" value="accesibilidad" id="accesibilidad">
-                        <label class="form-check-label" for="accesibilidad">
-                            Accesibilidad
-                        </label>
-                    </div>
-
-                    <hr>
-
-                    <button class="btn btn-outline-success w-100"
-                        onclick="clearFilters()">
+                    <button class="btn btn-outline-secondary w-100 mt-2" id="limpiarFiltros" type="button">
                         Limpiar filtros
                     </button>
 
                 </div>
+            </div>
 
-            </aside>
-
-
-            <!-- RESULTADOS -->
-
+            <!-- TARJETAS -->
             <div class="col-lg-9">
 
-                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
-                    <div>
-                        <h3 class="section-title">Estacionamientos disponibles</h3>
-                        <p class="text-secondary mb-0" id="resultCount">
-                            Mostrando 4 opciones de ejemplo
-                        </p>
-                    </div>
+                    <h5 class="fw-bold mb-0" id="contadorResultados">
+                        4 estacionamientos encontrados
+                    </h5>
 
-                    <select class="form-select" id="sort"
-                        style="max-width: 210px;">
-                        <option value="default">Ordenar por</option>
-                        <option value="low">Menor precio</option>
-                        <option value="high">Mayor precio</option>
+                    <select class="form-select w-auto" id="ordenPrecio">
+                        <option value="normal">Ordenar por precio</option>
+                        <option value="menor">Menor precio</option>
+                        <option value="mayor">Mayor precio</option>
                     </select>
 
                 </div>
 
+                <div class="row g-4" id="listaEstacionamientos">
 
-                <div class="row g-4" id="parkingList">
+                    <!-- PARKING CENTRAL -->
+                    <div class="col-md-6 estacionamiento"
+                         data-nombre="Parking Central"
+                         data-zona="centro"
+                         data-precio="40"
+                         data-tipo="techado"
+                         data-servicios="seguridad camaras accesibilidad">
 
-                    <!-- ESTACIONAMIENTO 1 -->
+                        <div class="card parking-card h-100">
 
-                    <div class="col-md-6 parking-item"
-                        data-price="40"
-                        data-type="techado"
-                        data-services="seguridad camaras accesibilidad">
-
-                        <div class="card parking-card">
-
-                            <img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=800&q=85"
-                                alt="Estacionamiento techado">
+                            <img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=800&q=80"
+                                 class="card-img-top" alt="Parking Central">
 
                             <div class="card-body">
 
-                                <span class="tag">Techado</span>
+                                <span class="badge bg-success mb-2">Techado</span>
 
-                                <h5 class="mt-3">Parking Central</h5>
+                                <h5 class="fw-bold">Parking Central</h5>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-geo-alt"></i>
-                                    Zona Centro, CDMX
+                                <p class="text-secondary small">
+                                    <i class="bi bi-geo-alt"></i> Zona Centro
                                 </p>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-shield-check"></i>
-                                    Seguridad y cámaras
+                                <p class="price">
+                                    $40 <small class="text-secondary fs-6">/ hora</small>
                                 </p>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-clock"></i>
-                                    Abierto las 24 horas (ejemplo)
-                                </p>
-
-                                <hr>
-
-                                <div class="d-flex justify-content-between align-items-center">
-
-                                    <span class="price">$40 MXN <small>/ hora</small></span>
-
-                                    <a href="estacionamientos.html"
-                                        class="btn btn-parkly">
-                                        Ver más
-                                    </a>
-
+                                <div class="mb-3">
+                                    <span class="tag">Seguridad</span>
+                                    <span class="tag">Cámaras</span>
+                                    <span class="tag">Accesibilidad</span>
                                 </div>
+
+                                <a href="estacionamientos.html" class="btn btn-parkly w-100">
+                                    Ver detalles
+                                </a>
 
                             </div>
                         </div>
                     </div>
 
+                    <!-- PARKING EXPRESS -->
+                    <div class="col-md-6 estacionamiento"
+                         data-nombre="Parking Express"
+                         data-zona="norte"
+                         data-precio="60"
+                         data-tipo="aire libre"
+                         data-servicios="seguridad">
 
-                    <!-- ESTACIONAMIENTO 2 -->
+                        <div class="card parking-card h-100">
 
-                    <div class="col-md-6 parking-item"
-                        data-price="60"
-                        data-type="abierto"
-                        data-services="seguridad">
-
-                        <div class="card parking-card">
-
-                            <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=85"
-                                alt="Estacionamiento al aire libre">
+                            <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80"
+                                 class="card-img-top" alt="Parking Express">
 
                             <div class="card-body">
 
-                                <span class="tag">Al aire libre</span>
+                                <span class="badge bg-primary mb-2">Aire libre</span>
 
-                                <h5 class="mt-3">Parking Express</h5>
+                                <h5 class="fw-bold">Parking Express</h5>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-geo-alt"></i>
-                                    Zona Norte, CDMX
+                                <p class="text-secondary small">
+                                    <i class="bi bi-geo-alt"></i> Zona Norte
                                 </p>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-shield-check"></i>
-                                    Servicio de seguridad
+                                <p class="price">
+                                    $60 <small class="text-secondary fs-6">/ hora</small>
                                 </p>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-clock"></i>
-                                    Horario de ejemplo: 7:00 - 22:00
-                                </p>
-
-                                <hr>
-
-                                <div class="d-flex justify-content-between align-items-center">
-
-                                    <span class="price">$60 MXN <small>/ hora</small></span>
-
-                                    <a href="estacionamientos.html"
-                                        class="btn btn-parkly">
-                                        Ver más
-                                    </a>
-
+                                <div class="mb-3">
+                                    <span class="tag">Seguridad</span>
                                 </div>
+
+                                <a href="estacionamientos.html" class="btn btn-parkly w-100">
+                                    Ver detalles
+                                </a>
 
                             </div>
                         </div>
                     </div>
 
+                    <!-- PARKING PREMIUM -->
+                    <div class="col-md-6 estacionamiento"
+                         data-nombre="Parking Premium"
+                         data-zona="sur"
+                         data-precio="80"
+                         data-tipo="techado"
+                         data-servicios="seguridad camaras">
 
-                    <!-- ESTACIONAMIENTO 3 -->
+                        <div class="card parking-card h-100">
 
-                    <div class="col-md-6 parking-item"
-                        data-price="80"
-                        data-type="techado"
-                        data-services="seguridad camaras">
-
-                        <div class="card parking-card">
-
-                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=85"
-                                alt="Estacionamiento privado">
+                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80"
+                                 class="card-img-top" alt="Parking Premium">
 
                             <div class="card-body">
 
-                                <span class="tag">Techado</span>
+                                <span class="badge bg-success mb-2">Techado</span>
 
-                                <h5 class="mt-3">Parking Premium</h5>
+                                <h5 class="fw-bold">Parking Premium</h5>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-geo-alt"></i>
-                                    Zona Sur, CDMX
+                                <p class="text-secondary small">
+                                    <i class="bi bi-geo-alt"></i> Zona Sur
                                 </p>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-shield-check"></i>
-                                    Cámaras y vigilancia
+                                <p class="price">
+                                    $80 <small class="text-secondary fs-6">/ hora</small>
                                 </p>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-clock"></i>
-                                    Horario de ejemplo: 6:00 - 23:00
-                                </p>
-
-                                <hr>
-
-                                <div class="d-flex justify-content-between align-items-center">
-
-                                    <span class="price">$80 MXN <small>/ hora</small></span>
-
-                                    <a href="estacionamientos.html"
-                                        class="btn btn-parkly">
-                                        Ver más
-                                    </a>
-
+                                <div class="mb-3">
+                                    <span class="tag">Seguridad</span>
+                                    <span class="tag">Cámaras</span>
                                 </div>
+
+                                <a href="estacionamientos.html" class="btn btn-parkly w-100">
+                                    Ver detalles
+                                </a>
 
                             </div>
                         </div>
                     </div>
 
+                    <!-- PARKING GREEN -->
+                    <div class="col-md-6 estacionamiento"
+                         data-nombre="Parking Green"
+                         data-zona="oriente"
+                         data-precio="30"
+                         data-tipo="aire libre"
+                         data-servicios="accesibilidad">
 
-                    <!-- ESTACIONAMIENTO 4 -->
+                        <div class="card parking-card h-100">
 
-                    <div class="col-md-6 parking-item"
-                        data-price="30"
-                        data-type="abierto"
-                        data-services="accesibilidad">
-
-                        <div class="card parking-card">
-
-                            <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=85"
-                                alt="Área de estacionamiento">
+                            <img src="https://images.unsplash.com/photo-1597766353939-2e6e9f7c1f1e?auto=format&fit=crop&w=800&q=80"
+                                 class="card-img-top" alt="Parking Green">
 
                             <div class="card-body">
 
-                                <span class="tag">Al aire libre</span>
+                                <span class="badge bg-primary mb-2">Aire libre</span>
 
-                                <h5 class="mt-3">Parking Green</h5>
+                                <h5 class="fw-bold">Parking Green</h5>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-geo-alt"></i>
-                                    Zona Oriente, CDMX
+                                <p class="text-secondary small">
+                                    <i class="bi bi-geo-alt"></i> Zona Oriente
                                 </p>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-universal-access"></i>
-                                    Accesibilidad
+                                <p class="price">
+                                    $30 <small class="text-secondary fs-6">/ hora</small>
                                 </p>
 
-                                <p class="parking-info">
-                                    <i class="bi bi-clock"></i>
-                                    Horario de ejemplo: 8:00 - 21:00
-                                </p>
-
-                                <hr>
-
-                                <div class="d-flex justify-content-between align-items-center">
-
-                                    <span class="price">$30 MXN <small>/ hora</small></span>
-
-                                    <a href="estacionamientos.html"
-                                        class="btn btn-parkly">
-                                        Ver más
-                                    </a>
-
+                                <div class="mb-3">
+                                    <span class="tag">Accesibilidad</span>
                                 </div>
+
+                                <a href="estacionamientos.html" class="btn btn-parkly w-100">
+                                    Ver detalles
+                                </a>
 
                             </div>
                         </div>
@@ -652,187 +409,75 @@
 
                 </div>
 
-                <div id="noResults" class="alert alert-info mt-4 d-none">
+                <div id="sinResultados" class="alert alert-warning text-center mt-4 d-none">
+                    <i class="bi bi-exclamation-circle"></i>
                     No encontramos estacionamientos con esos filtros.
                     Intenta modificar tu búsqueda.
                 </div>
 
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <footer>
-        <div class="container">
-
-            <div class="row g-4">
-
-                <div class="col-md-4">
-                    <h3 class="fw-bold">
-                        <i class="bi bi-p-circle-fill"></i> PARKLY
-                    </h3>
-                    <p>
-                        Encuentra tu lugar, disfruta tu destino.
-                        Hacemos más sencilla la búsqueda de estacionamientos.
-                    </p>
-                </div>
-
-                <div class="col-md-4">
-                    <h5 class="fw-bold">Explora</h5>
-                    <p><a href="index.html">Inicio</a></p>
-                    <p><a href="eventos.html">Eventos</a></p>
-                    <p><a href="comparar.html">Comparar</a></p>
-                </div>
-
-                <div class="col-md-4">
-                    <h5 class="fw-bold">Información</h5>
-                    <p><a href="estacionamientos.html">Estacionamientos</a></p>
-                    <p><a href="buscar.html">Buscar opciones</a></p>
-                </div>
-
-            </div>
-
-            <hr class="border-secondary">
-
-            <div class="text-center">
-                <p class="mb-0">
-                    © 2026 PARKLY. Proyecto académico.
-                    Todos los derechos reservados.
+                <p class="text-secondary small mt-4">
+                    * Los estacionamientos, precios y servicios son datos ilustrativos.
+                    No representan disponibilidad real.
                 </p>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 text-center">
+    <div class="container">
+
+        <h2 class="section-title">¿Encontraste una opción?</h2>
+
+        <p class="text-secondary mt-3">
+            Consulta los detalles y conoce el proceso de solicitud de reservación.
+        </p>
+
+        <a href="estacionamientos.html" class="btn btn-parkly mt-2">
+            Ir a estacionamientos
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-6">
+                <h3 class="fw-bold">PARKLY</h3>
+                <p>Tu espacio, más fácil.</p>
+            </div>
+
+            <div class="col-md-6 text-md-end">
+                <a href="index.html">Inicio</a>
+                <a href="buscar.html">Buscar</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="comparar.html">Comparar</a>
+                <a href="estacionamientos.html">Estacionamientos</a>
             </div>
 
         </div>
-    </footer>
 
+        <hr>
 
-    <!-- JAVASCRIPT -->
+        <p class="text-center small mb-0">
+            © 2026 PARKLY. Proyecto académico.
+        </p>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
+</footer>
 
-    <script>
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        const parkingItems = Array.from(
-            document.querySelectorAll(".parking-item")
-        );
-
-        const searchForm = document.getElementById("searchForm");
-        const maxPrice = document.getElementById("maxPrice");
-        const sort = document.getElementById("sort");
-
-        function filterParking() {
-
-            const max = Number(maxPrice.value);
-
-            const selectedTypes = Array.from(
-                document.querySelectorAll(".filter-type:checked")
-            ).map(input => input.value);
-
-            const selectedServices = Array.from(
-                document.querySelectorAll(".filter-service:checked")
-            ).map(input => input.value);
-
-            let visibleCount = 0;
-
-            parkingItems.forEach(item => {
-
-                const price = Number(item.dataset.price);
-                const type = item.dataset.type;
-                const services = item.dataset.services.split(" ");
-
-                const matchesPrice = price <= max;
-
-                const matchesType =
-                    selectedTypes.length === 0 ||
-                    selectedTypes.includes(type);
-
-                const matchesServices =
-                    selectedServices.every(service =>
-                        services.includes(service)
-                    );
-
-                const show =
-                    matchesPrice &&
-                    matchesType &&
-                    matchesServices;
-
-                item.classList.toggle("d-none", !show);
-
-                if (show) visibleCount++;
-
-            });
-
-            document.getElementById("resultCount").textContent =
-                `Mostrando ${visibleCount} opciones de ejemplo`;
-
-            document.getElementById("noResults").classList.toggle(
-                "d-none", visibleCount !== 0
-            );
-        }
-
-        function clearFilters() {
-
-            document.querySelectorAll(
-                ".filter-type, .filter-service"
-            ).forEach(input => input.checked = false);
-
-            maxPrice.value = "1000";
-            sort.value = "default";
-
-            filterParking();
-            sortParking();
-        }
-
-        function sortParking() {
-
-            const order = sort.value;
-
-            const sorted = [...parkingItems].sort((a, b) => {
-
-                const priceA = Number(a.dataset.price);
-                const priceB = Number(b.dataset.price);
-
-                if (order === "low") return priceA - priceB;
-                if (order === "high") return priceB - priceA;
-
-                return parkingItems.indexOf(a) -
-                    parkingItems.indexOf(b);
-            });
-
-            const container = document.getElementById("parkingList");
-
-            sorted.forEach(item => container.appendChild(item));
-
-        }
-
-        searchForm.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            const location = document.getElementById("location").value.trim();
-
-            if (location !== "") {
-                alert("La búsqueda de '" + location +
-                    "' es una demostración. Los resultados mostrados son ejemplos.");
-            } else {
-                alert("Ingresa una ubicación para realizar tu búsqueda.");
-            }
-
-        });
-
-        document.querySelectorAll(
-            ".filter-type, .filter-service"
-        ).forEach(input => {
-            input.addEventListener("change", filterParking);
-        });
-
-        maxPrice.addEventListener("change", filterParking);
-        sort.addEventListener("change", sortParking);
-
-    </script>
+<!-- JavaScript externo -->
+<script src="js/script.js"></script>
 
 </body>
 </html>
