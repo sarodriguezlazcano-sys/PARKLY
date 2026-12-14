@@ -1,0 +1,896 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparar estacionamientos | PARKLY</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --verde: #39865D;
+            --verde-oscuro: #246344;
+            --azul: #142B45;
+            --azul-claro: #E5F0F8;
+            --fondo: #F6F9F7;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--azul);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .navbar-brand {
+            font-size: 27px;
+            font-weight: bold;
+            color: var(--verde) !important;
+        }
+
+        .navbar-brand i {
+            color: var(--azul);
+        }
+
+        .nav-link {
+            color: var(--azul) !important;
+            font-weight: 600;
+            margin: 0 8px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--verde) !important;
+        }
+
+        .btn-parkly {
+            background: var(--verde);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 20px;
+            font-weight: bold;
+        }
+
+        .btn-parkly:hover {
+            background: var(--verde-oscuro);
+            color: white;
+        }
+
+        /* ENCABEZADO */
+
+        .hero {
+            background: linear-gradient(120deg, #E5F0F8, #F6F9F7);
+            padding: 60px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--verde);
+        }
+
+        .hero p {
+            color: #647487;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+        /* SELECTOR */
+
+        .selector-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.05);
+            margin-top: -25px;
+            position: relative;
+        }
+
+        .form-label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-select {
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        /* TARJETAS */
+
+        .compare-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .compare-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+        }
+
+        .compare-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .compare-card .card-body {
+            padding: 22px;
+        }
+
+        .compare-card h5 {
+            font-weight: bold;
+        }
+
+        .price {
+            color: var(--verde);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .info-line {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .info-line i {
+            color: var(--verde);
+            margin-right: 7px;
+        }
+
+        .tag {
+            background: var(--azul-claro);
+            color: var(--azul);
+            border-radius: 20px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* TABLA */
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            overflow-x: auto;
+        }
+
+        .comparison-table {
+            min-width: 650px;
+            vertical-align: middle;
+        }
+
+        .comparison-table th {
+            background: var(--azul);
+            color: white;
+            padding: 16px;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: #F0F7F3;
+        }
+
+        .check {
+            color: var(--verde);
+            font-size: 20px;
+        }
+
+        .cross {
+            color: #C65C5C;
+            font-size: 20px;
+        }
+
+        /* RECOMENDACIÓN */
+
+        .recommendation {
+            background: #E8F3EC;
+            border: 1px solid #CDE3D4;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .recommendation i {
+            color: var(--verde);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #10243A;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 70px;
+        }
+
+        footer p {
+            color: #C7D7E5;
+        }
+
+        footer a {
+            color: #C7D7E5;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-p-circle-fill"></i> PARKLY
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="buscar.html">Buscar</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="eventos.html">Eventos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="comparar.html">Comparar</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="estacionamientos.html">Estacionamientos</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a href="estacionamientos.html" class="btn btn-parkly">
+                            Reservar <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ENCABEZADO -->
+
+    <section class="hero">
+        <div class="container">
+
+            <span class="badge rounded-pill text-bg-success mb-3">
+                ELIGE LA MEJOR OPCIÓN
+            </span>
+
+            <h1>
+                Compara y encuentra
+                <span>tu mejor alternativa.</span>
+            </h1>
+
+            <p class="mt-3">
+                Revisa las características de diferentes estacionamientos
+                en un mismo lugar. Compara precios, distancias, horarios
+                y servicios antes de tomar una decisión.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- SELECTOR DE ESTACIONAMIENTOS -->
+
+    <section class="container">
+
+        <div class="selector-box">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-arrow-left-right text-success"></i>
+                Selecciona las opciones que quieres comparar
+            </h5>
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-5">
+
+                    <label class="form-label">Primer estacionamiento</label>
+
+                    <select class="form-select" id="parking1">
+                        <option value="central">Parking Central</option>
+                        <option value="express">Parking Express</option>
+                        <option value="premium">Parking Premium</option>
+                        <option value="green">Parking Green</option>
+                    </select>
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <label class="form-label">Segundo estacionamiento</label>
+
+                    <select class="form-select" id="parking2">
+                        <option value="express">Parking Express</option>
+                        <option value="central">Parking Central</option>
+                        <option value="premium">Parking Premium</option>
+                        <option value="green">Parking Green</option>
+                    </select>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button class="btn btn-parkly w-100"
+                        onclick="compareParking()">
+                        Comparar
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="text-secondary small mt-3 mb-0">
+                Selecciona dos estacionamientos diferentes para consultar sus características.
+            </p>
+
+            <div id="errorMessage" class="text-danger small mt-2 d-none">
+                Selecciona dos estacionamientos diferentes.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TARJETAS COMPARATIVAS -->
+
+    <section class="container py-5">
+
+        <div class="text-center mb-4">
+
+            <h2 class="fw-bold">Conoce tus opciones</h2>
+
+            <p class="text-secondary">
+                Estas son algunas alternativas de ejemplo.
+            </p>
+
+        </div>
+
+        <div class="row g-4" id="comparisonCards">
+
+            <div class="col-md-6">
+
+                <div class="card compare-card">
+
+                    <img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=900&q=85"
+                        alt="Parking Central">
+
+                    <div class="card-body">
+
+                        <span class="tag">TECHADO</span>
+
+                        <h5 class="mt-3">Parking Central</h5>
+
+                        <p class="info-line">
+                            <i class="bi bi-geo-alt"></i>
+                            Zona Centro, CDMX
+                        </p>
+
+                        <p class="price">$40 MXN <small>/ hora</small></p>
+
+                        <p class="info-line">
+                            <i class="bi bi-shield-check"></i>
+                            Seguridad y cámaras
+                        </p>
+
+                        <p class="info-line">
+                            <i class="bi bi-clock"></i>
+                            Servicio 24 horas (ejemplo)
+                        </p>
+
+                        <a href="estacionamientos.html"
+                            class="btn btn-parkly w-100">
+                            Consultar estacionamiento
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="card compare-card">
+
+                    <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=900&q=85"
+                        alt="Parking Express">
+
+                    <div class="card-body">
+
+                        <span class="tag">AL AIRE LIBRE</span>
+
+                        <h5 class="mt-3">Parking Express</h5>
+
+                        <p class="info-line">
+                            <i class="bi bi-geo-alt"></i>
+                            Zona Norte, CDMX
+                        </p>
+
+                        <p class="price">$60 MXN <small>/ hora</small></p>
+
+                        <p class="info-line">
+                            <i class="bi bi-shield-check"></i>
+                            Servicio de seguridad
+                        </p>
+
+                        <p class="info-line">
+                            <i class="bi bi-clock"></i>
+                            Horario de ejemplo: 7:00 - 22:00
+                        </p>
+
+                        <a href="estacionamientos.html"
+                            class="btn btn-parkly w-100">
+                            Consultar estacionamiento
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TABLA COMPARATIVA -->
+
+    <section class="container pb-5">
+
+        <div class="text-center mb-4">
+
+            <h2 class="fw-bold">Comparación detallada</h2>
+
+            <p class="text-secondary">
+                Consulta las diferencias entre las dos opciones seleccionadas.
+            </p>
+
+        </div>
+
+        <div class="table-container">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered comparison-table mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Características</th>
+                            <th id="tableName1">Parking Central</th>
+                            <th id="tableName2">Parking Express</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td><strong>Precio por hora</strong></td>
+                            <td id="price1">$40 MXN</td>
+                            <td id="price2">$60 MXN</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Ubicación</strong></td>
+                            <td id="location1">Zona Centro</td>
+                            <td id="location2">Zona Norte</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Tipo</strong></td>
+                            <td id="type1">Techado</td>
+                            <td id="type2">Al aire libre</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Seguridad</strong></td>
+                            <td id="security1"></td>
+                            <td id="security2"></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Cámaras</strong></td>
+                            <td id="cameras1"></td>
+                            <td id="cameras2"></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Accesibilidad</strong></td>
+                            <td id="access1"></td>
+                            <td id="access2"></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Horario</strong></td>
+                            <td id="hours1">24 horas (ejemplo)</td>
+                            <td id="hours2">7:00 - 22:00 (ejemplo)</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECOMENDACIÓN -->
+
+    <section class="container pb-4">
+
+        <div class="recommendation" id="recommendation">
+
+            <div class="d-flex gap-3 align-items-start">
+
+                <i class="bi bi-lightbulb-fill fs-2"></i>
+
+                <div>
+                    <h5 class="fw-bold">Consejo PARKLY</h5>
+
+                    <p class="mb-0" id="recommendationText">
+                        Compara las tarifas y los servicios para elegir
+                        la alternativa que mejor se adapte a tus necesidades.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <h3 class="fw-bold">
+                        <i class="bi bi-p-circle-fill"></i> PARKLY
+                    </h3>
+
+                    <p>
+                        Encuentra tu lugar, disfruta tu destino.
+                        Hacemos más sencilla la búsqueda de estacionamientos.
+                    </p>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5 class="fw-bold">Explora</h5>
+
+                    <p><a href="index.html">Inicio</a></p>
+                    <p><a href="buscar.html">Buscar</a></p>
+                    <p><a href="eventos.html">Eventos</a></p>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5 class="fw-bold">Más información</h5>
+
+                    <p><a href="comparar.html">Comparar</a></p>
+                    <p><a href="estacionamientos.html">Estacionamientos</a></p>
+
+                </div>
+
+            </div>
+
+            <hr class="border-secondary">
+
+            <div class="text-center">
+                <p class="mb-0">
+                    © 2026 PARKLY. Proyecto académico.
+                    Todos los derechos reservados.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- JAVASCRIPT COMPARADOR -->
+
+    <script>
+
+        const parkingData = {
+
+            central: {
+                name: "Parking Central",
+                price: 40,
+                location: "Zona Centro",
+                type: "Techado",
+                security: true,
+                cameras: true,
+                access: true,
+                hours: "24 horas (ejemplo)"
+            },
+
+            express: {
+                name: "Parking Express",
+                price: 60,
+                location: "Zona Norte",
+                type: "Al aire libre",
+                security: true,
+                cameras: false,
+                access: false,
+                hours: "7:00 - 22:00 (ejemplo)"
+            },
+
+            premium: {
+                name: "Parking Premium",
+                price: 80,
+                location: "Zona Sur",
+                type: "Techado",
+                security: true,
+                cameras: true,
+                access: false,
+                hours: "6:00 - 23:00 (ejemplo)"
+            },
+
+            green: {
+                name: "Parking Green",
+                price: 30,
+                location: "Zona Oriente",
+                type: "Al aire libre",
+                security: false,
+                cameras: false,
+                access: true,
+                hours: "8:00 - 21:00 (ejemplo)"
+            }
+
+        };
+
+
+        function featureIcon(value) {
+
+            return value
+                ? '<i class="bi bi-check-circle-fill check"></i> Sí'
+                : '<i class="bi bi-x-circle-fill cross"></i> No';
+
+        }
+
+
+        function compareParking() {
+
+            const first = document.getElementById("parking1").value;
+            const second = document.getElementById("parking2").value;
+
+            const error = document.getElementById("errorMessage");
+
+            if (first === second) {
+
+                error.classList.remove("d-none");
+                return;
+
+            }
+
+            error.classList.add("d-none");
+
+            const a = parkingData[first];
+            const b = parkingData[second];
+
+            // NOMBRES
+
+            document.getElementById("tableName1").textContent = a.name;
+            document.getElementById("tableName2").textContent = b.name;
+
+            // PRECIOS
+
+            document.getElementById("price1").textContent =
+                "$" + a.price + " MXN";
+
+            document.getElementById("price2").textContent =
+                "$" + b.price + " MXN";
+
+            // UBICACIONES
+
+            document.getElementById("location1").textContent = a.location;
+            document.getElementById("location2").textContent = b.location;
+
+            // TIPOS
+
+            document.getElementById("type1").textContent = a.type;
+            document.getElementById("type2").textContent = b.type;
+
+            // SERVICIOS
+
+            document.getElementById("security1").innerHTML =
+                featureIcon(a.security);
+
+            document.getElementById("security2").innerHTML =
+                featureIcon(b.security);
+
+            document.getElementById("cameras1").innerHTML =
+                featureIcon(a.cameras);
+
+            document.getElementById("cameras2").innerHTML =
+                featureIcon(b.cameras);
+
+            document.getElementById("access1").innerHTML =
+                featureIcon(a.access);
+
+            document.getElementById("access2").innerHTML =
+                featureIcon(b.access);
+
+            // HORARIOS
+
+            document.getElementById("hours1").textContent = a.hours;
+            document.getElementById("hours2").textContent = b.hours;
+
+            // ACTUALIZAR TARJETAS
+
+            const cards = document.getElementById("comparisonCards");
+
+            cards.innerHTML = "";
+
+            cards.appendChild(createCard(a));
+            cards.appendChild(createCard(b));
+
+            // RECOMENDACIÓN POR PRECIO
+
+            const recommendation =
+                document.getElementById("recommendationText");
+
+            if (a.price < b.price) {
+
+                recommendation.textContent =
+                    a.name + " tiene una tarifa por hora menor. " +
+                    "Considera también su ubicación y servicios.";
+
+            } else if (b.price < a.price) {
+
+                recommendation.textContent =
+                    b.name + " tiene una tarifa por hora menor. " +
+                    "Considera también su ubicación y servicios.";
+
+            } else {
+
+                recommendation.textContent =
+                    "Ambos estacionamientos tienen el mismo precio. " +
+                    "Compara sus servicios, ubicación y horarios.";
+
+            }
+
+        }
+
+
+        function createCard(data) {
+
+            const column = document.createElement("div");
+
+            column.className = "col-md-6";
+
+            const images = {
+                central: "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=900&q=85",
+                express: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=900&q=85",
+                premium: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85",
+                green: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85"
+            };
+
+            column.innerHTML = `
+                <div class="card compare-card">
+                    <img src="${images[Object.keys(parkingData).find(key =>
+                        parkingData[key].name === data.name)]}"
+                        alt="${data.name}">
+
+                    <div class="card-body">
+                        <span class="tag">${data.type}</span>
+
+                        <h5 class="mt-3">${data.name}</h5>
+
+                        <p class="info-line">
+                            <i class="bi bi-geo-alt"></i>
+                            ${data.location}
+                        </p>
+
+                        <p class="price">$${data.price} MXN
+                            <small>/ hora</small>
+                        </p>
+
+                        <p class="info-line">
+                            <i class="bi bi-shield-check"></i>
+                            Seguridad: ${data.security ? "Sí" : "No"}
+                        </p>
+
+                        <p class="info-line">
+                            <i class="bi bi-camera"></i>
+                            Cámaras: ${data.cameras ? "Sí" : "No"}
+                        </p>
+
+                        <a href="estacionamientos.html"
+                            class="btn btn-parkly w-100">
+                            Consultar estacionamiento
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            return column;
+
+        }
+
+
+        // COMPARACIÓN INICIAL
+
+        compareParking();
+
+    </script>
+
+</body>
+</html>
