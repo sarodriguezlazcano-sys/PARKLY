@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estacionamientos | PARKLY</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #39865D;
+            --verde-oscuro: #246344;
+            --azul: #142B45;
+            --azul-claro: #E5F0F8;
+            --fondo: #F6F9F7;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--azul);
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,.06);
+        }
+
+        .navbar-brand {
+            color: var(--verde) !important;
+            font-weight: 800;
+            font-size: 27px;
+        }
+
+        .nav-link {
+            color: var(--azul);
+            font-weight: 600;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--verde) !important;
+        }
+
+        .btn-parkly {
+            background: var(--verde);
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .btn-parkly:hover {
+            background: var(--verde-oscuro);
+            color: white;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #142B45, #246344);
+            color: white;
+            padding: 75px 0;
+        }
+
+        .hero p {
+            color: #e2eae7;
+        }
+
+        .section-title {
+            font-weight: 800;
+            color: var(--azul);
+        }
+
+        .parking-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+            transition: .3s;
+        }
+
+        .parking-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .parking-card img {
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: var(--verde);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .tag {
+            background: var(--azul-claro);
+            color: var(--azul);
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+            margin: 3px;
+        }
+
+        .reservation-section {
+            background: var(--azul-claro);
+            padding: 65px 0;
+        }
+
+        .reservation-box {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .form-control, .form-select {
+            padding: 12px;
+            border-radius: 9px;
+        }
+
+        footer {
+            background: var(--azul);
+            color: white;
+            padding: 35px 0;
+        }
+
+        footer a {
+            color: #d4e4dd;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <i class="bi bi-p-square-fill"></i> PARKLY
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="buscar.html">Buscar</a></li>
+                <li class="nav-item"><a class="nav-link" href="eventos.html">Eventos</a></li>
+                <li class="nav-item"><a class="nav-link" href="comparar.html">Comparar</a></li>
+                <li class="nav-item"><a class="nav-link active" href="estacionamientos.html">Estacionamientos</a></li>
+                <li class="nav-item">
+                    <a class="btn btn-parkly ms-lg-2" href="#reservar">Reservar</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="badge bg-light text-success mb-3">Directorio PARKLY</span>
+                <h1 class="display-4 fw-bold">Encuentra tu próximo lugar para estacionarte</h1>
+                <p class="lead mt-3">
+                    Conoce diferentes opciones, revisa sus características y solicita
+                    una reservación de manera sencilla.
+                </p>
+                <a href="#directorio" class="btn btn-parkly mt-3">
+                    Ver estacionamientos <i class="bi bi-arrow-down"></i>
+                </a>
+            </div>
+            <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                <i class="bi bi-p-circle display-1"></i>
+                <h4 class="mt-3">Tu espacio, más fácil.</h4>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- DIRECTORIO -->
+<section class="py-5" id="directorio">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-title">Directorio de estacionamientos</h2>
+            <p class="text-secondary">
+                Explora las opciones disponibles en nuestro catálogo de demostración.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- PARKING CENTRAL -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card parking-card">
+                    <img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Estacionamiento techado">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Techado</span>
+                        <h5 class="fw-bold">Parking Central</h5>
+                        <p class="text-secondary small">
+                            <i class="bi bi-geo-alt"></i> Zona Centro
+                        </p>
+                        <p class="price">$40 <small class="text-secondary fs-6">/ hora</small></p>
+                        <div class="mb-3">
+                            <span class="tag">Seguridad</span>
+                            <span class="tag">Cámaras</span>
+                            <span class="tag">Accesibilidad</span>
+                        </div>
+                        <p class="small text-secondary">
+                            Horario de ejemplo: 24 horas.
+                        </p>
+                        <button class="btn btn-parkly w-100" onclick="seleccionarEstacionamiento('Parking Central')">
+                            Solicitar reservación
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARKING EXPRESS -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card parking-card">
+                    <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Estacionamiento al aire libre">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">Aire libre</span>
+                        <h5 class="fw-bold">Parking Express</h5>
+                        <p class="text-secondary small">
+                            <i class="bi bi-geo-alt"></i> Zona Norte
+                        </p>
+                        <p class="price">$60 <small class="text-secondary fs-6">/ hora</small></p>
+                        <div class="mb-3">
+                            <span class="tag">Seguridad</span>
+                            <span class="tag">Acceso rápido</span>
+                        </div>
+                        <p class="small text-secondary">
+                            Horario de ejemplo: 7:00 a 22:00.
+                        </p>
+                        <button class="btn btn-parkly w-100" onclick="seleccionarEstacionamiento('Parking Express')">
+                            Solicitar reservación
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARKING PREMIUM -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card parking-card">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Estacionamiento premium">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Techado</span>
+                        <h5 class="fw-bold">Parking Premium</h5>
+                        <p class="text-secondary small">
+                            <i class="bi bi-geo-alt"></i> Zona Sur
+                        </p>
+                        <p class="price">$80 <small class="text-secondary fs-6">/ hora</small></p>
+                        <div class="mb-3">
+                            <span class="tag">Seguridad</span>
+                            <span class="tag">Cámaras</span>
+                        </div>
+                        <p class="small text-secondary">
+                            Horario de ejemplo: 6:00 a 23:00.
+                        </p>
+                        <button class="btn btn-parkly w-100" onclick="seleccionarEstacionamiento('Parking Premium')">
+                            Solicitar reservación
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARKING GREEN -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card parking-card">
+                    <img src="https://images.unsplash.com/photo-1597766353939-2e6e9f7c1f1e?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Espacio de estacionamiento">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">Aire libre</span>
+                        <h5 class="fw-bold">Parking Green</h5>
+                        <p class="text-secondary small">
+                            <i class="bi bi-geo-alt"></i> Zona Oriente
+                        </p>
+                        <p class="price">$30 <small class="text-secondary fs-6">/ hora</small></p>
+                        <div class="mb-3">
+                            <span class="tag">Accesibilidad</span>
+                            <span class="tag">Económico</span>
+                        </div>
+                        <p class="small text-secondary">
+                            Horario de ejemplo: 8:00 a 21:00.
+                        </p>
+                        <button class="btn btn-parkly w-100" onclick="seleccionarEstacionamiento('Parking Green')">
+                            Solicitar reservación
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="text-center text-secondary small mt-4">
+            * Los nombres, precios, horarios y características son datos ilustrativos.
+            No representan establecimientos ni disponibilidad real.
+        </p>
+    </div>
+</section>
+
+<!-- RESERVACIONES -->
+<section class="reservation-section" id="reservar">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="text-center mb-4">
+                    <h2 class="section-title">Solicita tu reservación</h2>
+                    <p class="text-secondary">
+                        Completa los datos para conocer cómo funcionaría el proceso de reserva.
+                    </p>
+                </div>
+
+                <div class="reservation-box">
+
+                    <div id="mensajeExito" class="alert alert-success d-none">
+                        <h5 class="fw-bold">
+                            <i class="bi bi-check-circle-fill"></i> Solicitud de demostración registrada
+                        </h5>
+                        <p class="mb-0" id="resumenReserva"></p>
+                        <small>
+                            Esta demostración no confirma disponibilidad ni genera una reservación real.
+                        </small>
+                    </div>
+
+                    <form id="formReserva">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Estacionamiento</label>
+                            <select class="form-select" id="estacionamiento" required>
+                                <option value="">Selecciona una opción</option>
+                                <option>Parking Central</option>
+                                <option>Parking Express</option>
+                                <option>Parking Premium</option>
+                                <option>Parking Green</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Nombre completo</label>
+                                <input type="text" class="form-control" id="nombre" placeholder="Tu nombre" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Correo electrónico</label>
+                                <input type="email" class="form-control" id="correo" placeholder="correo@ejemplo.com" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Fecha</label>
+                                <input type="date" class="form-control" id="fecha" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Hora de llegada</label>
+                                <input type="time" class="form-control" id="hora" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Duración estimada</label>
+                                <select class="form-select" id="duracion" required>
+                                    <option value="">Selecciona duración</option>
+                                    <option>1 hora</option>
+                                    <option>2 horas</option>
+                                    <option>3 horas</option>
+                                    <option>4 horas</option>
+                                    <option>Más de 4 horas</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Tipo de vehículo</label>
+                                <select class="form-select" id="vehiculo" required>
+                                    <option value="">Selecciona vehículo</option>
+                                    <option>Automóvil</option>
+                                    <option>Motocicleta</option>
+                                    <option>Camioneta</option>
+                                    <option>Otro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-parkly w-100 mt-2">
+                            Enviar solicitud <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                        <p class="text-secondary small text-center mt-3 mb-0">
+                            Formulario de demostración. No se envían ni almacenan datos.
+                        </p>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="section-title">¿Por qué utilizar PARKLY?</h2>
+            <p class="text-secondary">Una manera más sencilla de organizar tu estacionamiento.</p>
+        </div>
+
+        <div class="row g-4 text-center">
+
+            <div class="col-md-4">
+                <i class="bi bi-search display-4 text-success"></i>
+                <h5 class="fw-bold mt-3">Encuentra opciones</h5>
+                <p class="text-secondary">Consulta diferentes alternativas de estacionamiento.</p>
+            </div>
+
+            <div class="col-md-4">
+                <i class="bi bi-currency-dollar display-4 text-success"></i>
+                <h5 class="fw-bold mt-3">Compara precios</h5>
+                <p class="text-secondary">Revisa las tarifas y elige la opción que más te convenga.</p>
+            </div>
+
+            <div class="col-md-4">
+                <i class="bi bi-calendar-check display-4 text-success"></i>
+                <h5 class="fw-bold mt-3">Planea con anticipación</h5>
+                <p class="text-secondary">Organiza tu visita mediante una solicitud de reservación.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h3 class="fw-bold">PARKLY</h3>
+                <p class="mb-0">Tu espacio, más fácil.</p>
+            </div>
+
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <a href="index.html" class="me-3">Inicio</a>
+                <a href="buscar.html" class="me-3">Buscar</a>
+                <a href="eventos.html" class="me-3">Eventos</a>
+                <a href="comparar.html">Comparar</a>
+            </div>
+        </div>
+
+        <hr class="border-light opacity-25">
+
+        <p class="text-center small mb-0">
+            © 2026 PARKLY. Proyecto académico.
+        </p>
+    </div>
+</footer>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JAVASCRIPT -->
+<script>
+    // Seleccionar estacionamiento desde las tarjetas
+    function seleccionarEstacionamiento(nombre) {
+        document.getElementById("estacionamiento").value = nombre;
+
+        document.getElementById("reservar").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    // Establecer fecha mínima: hoy
+    const campoFecha = document.getElementById("fecha");
+    const hoy = new Date();
+    const fechaLocal = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000)
+        .toISOString().split("T")[0];
+
+    campoFecha.min = fechaLocal;
+
+    // Procesar formulario de demostración
+    document.getElementById("formReserva").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const estacionamiento = document.getElementById("estacionamiento").value;
+        const nombre = document.getElementById("nombre").value;
+        const fecha = document.getElementById("fecha").value;
+        const hora = document.getElementById("hora").value;
+        const duracion = document.getElementById("duracion").value;
+        const vehiculo = document.getElementById("vehiculo").value;
+
+        const fechaMostrar = new Date(fecha + "T12:00:00").toLocaleDateString("es-MX");
+
+        document.getElementById("resumenReserva").textContent =
+            "Hola, " + nombre + ". Tu solicitud de demostración para " +
+            estacionamiento + " se registró visualmente para el " +
+            fechaMostrar + " a las " + hora +
+            ". Duración: " + duracion +
+            ". Vehículo: " + vehiculo + ".";
+
+        document.getElementById("mensajeExito").classList.remove("d-none");
+
+        document.getElementById("formReserva").reset();
+
+        document.getElementById("mensajeExito").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    });
+</script>
+
+</body>
+</html>
