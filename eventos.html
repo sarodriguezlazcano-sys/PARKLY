@@ -1,401 +1,136 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Eventos | PARKLY</title>
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-    <style>
-        :root {
-            --verde: #39865D;
-            --verde-oscuro: #246344;
-            --azul: #142B45;
-            --azul-claro: #E5F0F8;
-            --fondo: #F6F9F7;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: var(--fondo);
-            color: var(--azul);
-        }
-
-        /* NAVBAR */
-
-        .navbar {
-            background: white;
-            padding: 15px 0;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-        }
-
-        .navbar-brand {
-            font-size: 27px;
-            font-weight: bold;
-            color: var(--verde) !important;
-        }
-
-        .navbar-brand i {
-            color: var(--azul);
-        }
-
-        .nav-link {
-            color: var(--azul) !important;
-            font-weight: 600;
-            margin: 0 8px;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--verde) !important;
-        }
-
-        .btn-parkly {
-            background: var(--verde);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 11px 20px;
-            font-weight: bold;
-        }
-
-        .btn-parkly:hover {
-            background: var(--verde-oscuro);
-            color: white;
-        }
-
-        /* ENCABEZADO */
-
-        .hero-eventos {
-            background: linear-gradient(120deg, #E5F0F8, #F6F9F7);
-            padding: 65px 0;
-        }
-
-        .hero-eventos h1 {
-            font-size: clamp(32px, 5vw, 48px);
-            font-weight: 800;
-        }
-
-        .hero-eventos h1 span {
-            color: var(--verde);
-        }
-
-        .hero-eventos p {
-            color: #647487;
-            font-size: 17px;
-            max-width: 650px;
-            line-height: 1.7;
-        }
-
-        .hero-eventos img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 18px;
-            box-shadow: 0 10px 25px rgba(20,43,69,0.12);
-        }
-
-        /* FILTROS */
-
-        .filter-section {
-            background: white;
-            padding: 22px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            margin-top: -25px;
-            position: relative;
-        }
-
-        .filter-section .form-control,
-        .filter-section .form-select {
-            padding: 11px;
-            border-radius: 8px;
-        }
-
-        .form-label {
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        /* CATEGORÍAS */
-
-        .category-btn {
-            border: 1px solid #DCE5E9;
-            background: white;
-            color: var(--azul);
-            border-radius: 25px;
-            padding: 10px 18px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .category-btn:hover,
-        .category-btn.active {
-            background: var(--verde);
-            color: white;
-            border-color: var(--verde);
-        }
-
-        /* TARJETAS */
-
-        .event-card {
-            border: none;
-            border-radius: 15px;
-            overflow: hidden;
-            background: white;
-            height: 100%;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            transition: 0.3s;
-        }
-
-        .event-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 28px rgba(0,0,0,0.10);
-        }
-
-        .event-card img {
-            width: 100%;
-            height: 210px;
-            object-fit: cover;
-        }
-
-        .event-card .card-body {
-            padding: 22px;
-        }
-
-        .event-category {
-            background: var(--azul-claro);
-            color: var(--azul);
-            font-size: 12px;
-            font-weight: bold;
-            padding: 6px 12px;
-            border-radius: 20px;
-        }
-
-        .event-card h5 {
-            font-weight: bold;
-            margin-top: 15px;
-        }
-
-        .event-info {
-            color: #718096;
-            font-size: 14px;
-            margin-bottom: 9px;
-        }
-
-        .event-info i {
-            color: var(--verde);
-            margin-right: 7px;
-        }
-
-        /* BENEFICIOS */
-
-        .benefit-card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            height: 100%;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
-        }
-
-        .benefit-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 12px;
-            background: var(--azul-claro);
-            color: var(--verde);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin-bottom: 17px;
-        }
-
-        .benefit-card h5 {
-            font-weight: bold;
-        }
-
-        .benefit-card p {
-            color: #718096;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        /* CTA */
-
-        .cta {
-            background: var(--azul);
-            color: white;
-            padding: 45px 25px;
-            border-radius: 18px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: #10243A;
-            color: white;
-            padding: 40px 0 20px;
-            margin-top: 70px;
-        }
-
-        footer p {
-            color: #C7D7E5;
-        }
-
-        footer a {
-            color: #C7D7E5;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: white;
-        }
-
-        @media (max-width: 768px) {
-            .hero-eventos {
-                padding: 40px 0;
-            }
-
-            .hero-eventos img {
-                height: 230px;
-                margin-top: 25px;
-            }
-        }
-    </style>
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
 
-    <nav class="navbar navbar-expand-lg sticky-top">
-        <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <i class="bi bi-p-square-fill"></i> PARKLY
+        </a>
 
-            <a class="navbar-brand" href="index.html">
-                <i class="bi bi-p-circle-fill"></i> PARKLY
-            </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
 
-            <div class="collapse navbar-collapse" id="menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Inicio</a>
+                </li>
 
-                <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="buscar.html">Buscar</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Inicio</a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="eventos.html">Eventos</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="buscar.html">Buscar</a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="comparar.html">Comparar</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link active" href="eventos.html">Eventos</a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="estacionamientos.html">Estacionamientos</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="comparar.html">Comparar</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="estacionamientos.html">Estacionamientos</a>
-                    </li>
-
-                    <li class="nav-item ms-lg-3">
-                        <a href="estacionamientos.html" class="btn btn-parkly">
-                            Reservar <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </li>
-
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-
-    <!-- HERO -->
-
-    <section class="hero-eventos">
-        <div class="container">
-
-            <div class="row align-items-center">
-
-                <div class="col-lg-6">
-
-                    <span class="badge rounded-pill text-bg-success mb-3">
-                        PLANEA TU PRÓXIMA SALIDA
-                    </span>
-
-                    <h1>
-                        Disfruta el evento.
-                        <span>Nosotros te ayudamos con el estacionamiento.</span>
-                    </h1>
-
-                    <p class="mt-3">
-                        Encuentra estacionamientos cercanos a conciertos,
-                        partidos, exposiciones y espectáculos.
-                        Organiza tu llegada y evita buscar lugar a última hora.
-                    </p>
-
-                    <a href="#eventos" class="btn btn-parkly btn-lg">
-                        Explorar eventos <i class="bi bi-arrow-down"></i>
+                <li class="nav-item">
+                    <a href="estacionamientos.html" class="btn btn-parkly ms-lg-2">
+                        Reservar
                     </a>
+                </li>
 
-                </div>
+            </ul>
+        </div>
+    </div>
+</nav>
 
-                <div class="col-lg-6">
+<!-- HERO -->
+<header class="hero">
+    <div class="container">
+        <div class="row align-items-center">
 
-                    <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1000&q=85"
-                        alt="Concierto en vivo">
+            <div class="col-lg-7">
+                <span class="badge bg-light text-success mb-3">
+                    PARKLY Eventos
+                </span>
 
-                </div>
+                <h1 class="display-4 fw-bold">
+                    Disfruta tu evento. Nosotros te ayudamos a estacionarte.
+                </h1>
 
+                <p class="lead mt-3">
+                    Encuentra opciones de estacionamiento cerca de conciertos,
+                    partidos, exposiciones y otros eventos.
+                    Planea tu llegada con anticipación.
+                </p>
+
+                <a href="#explorar" class="btn btn-parkly mt-3">
+                    Explorar eventos
+                    <i class="bi bi-arrow-down"></i>
+                </a>
+            </div>
+
+            <div class="col-lg-5 mt-4 mt-lg-0">
+                <img
+                    src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1000&q=85"
+                    alt="Concierto con público"
+                    class="img-fluid rounded-4 shadow">
             </div>
 
         </div>
-    </section>
+    </div>
+</header>
 
+<!-- BUSCADOR DE EVENTOS -->
+<section class="container search-section">
+    <div class="search-box">
 
-    <!-- FILTROS DE EVENTOS -->
+        <h3 class="fw-bold mb-4">
+            <i class="bi bi-calendar-event text-success"></i>
+            Encuentra tu próximo evento
+        </h3>
 
-    <section class="container">
-
-        <div class="filter-section">
-
-            <h5 class="fw-bold mb-3">
-                <i class="bi bi-calendar-event text-success"></i>
-                Encuentra un evento
-            </h5>
-
-            <div class="row g-3 align-items-end">
+        <form id="formEventos">
+            <div class="row g-3">
 
                 <div class="col-md-5">
-                    <label class="form-label">Nombre o ubicación</label>
-                    <input type="text" id="eventSearch"
+                    <label class="form-label fw-bold">Nombre o ubicación</label>
+                    <input
+                        type="text"
                         class="form-control"
-                        placeholder="Ej. Estadio, concierto, exposición...">
+                        id="buscarEvento"
+                        placeholder="Ej. Concierto, estadio, museo...">
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label">Fecha</label>
-                    <input type="date" id="eventDate"
-                        class="form-control">
+                    <label class="form-label fw-bold">Fecha</label>
+                    <input type="date" class="form-control" id="fechaEvento">
                 </div>
 
-                <div class="col-md-2">
-                    <label class="form-label">Categoría</label>
-                    <select id="eventCategory" class="form-select">
-                        <option value="todos">Todas</option>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Categoría</label>
+                    <select class="form-select" id="categoriaEvento">
+                        <option value="todos">Todas las categorías</option>
                         <option value="musica">Música</option>
                         <option value="deportes">Deportes</option>
                         <option value="cultura">Cultura</option>
@@ -403,573 +138,326 @@
                     </select>
                 </div>
 
-                <div class="col-md-2">
-                    <button class="btn btn-parkly w-100"
-                        onclick="filterEvents()">
-                        Buscar <i class="bi bi-search"></i>
-                    </button>
-                </div>
-
             </div>
 
-        </div>
+            <button type="submit" class="btn btn-parkly mt-3">
+                Buscar eventos
+                <i class="bi bi-search"></i>
+            </button>
 
-    </section>
+        </form>
 
+    </div>
+</section>
 
-    <!-- EVENTOS DESTACADOS -->
+<!-- CATEGORÍAS -->
+<section class="py-5" id="explorar">
+    <div class="container">
 
-    <section class="container py-5" id="eventos">
-
-        <div class="text-center mb-4">
-
-            <h2 class="fw-bold">Explora los eventos</h2>
-
+        <div class="text-center mb-5">
+            <h2 class="section-title">Explora por categoría</h2>
             <p class="text-secondary">
-                Encuentra opciones de estacionamiento cerca de tus próximos destinos.
+                Encuentra estacionamiento para diferentes tipos de actividades.
             </p>
-
         </div>
 
+        <div class="row g-4" id="listaEventos">
 
-        <!-- CATEGORÍAS -->
+            <!-- MÚSICA -->
+            <div class="col-md-6 col-lg-4 evento-card"
+                 data-categoria="musica"
+                 data-nombre="Conciertos en vivo"
+                 data-ubicacion="Auditorios y recintos">
 
-        <div class="d-flex justify-content-center flex-wrap gap-2 mb-5">
+                <div class="card parking-card h-100">
 
-            <button class="category-btn active"
-                onclick="selectCategory('todos', this)">
-                Todos
-            </button>
-
-            <button class="category-btn"
-                onclick="selectCategory('musica', this)">
-                <i class="bi bi-music-note-beamed"></i> Música
-            </button>
-
-            <button class="category-btn"
-                onclick="selectCategory('deportes', this)">
-                <i class="bi bi-trophy"></i> Deportes
-            </button>
-
-            <button class="category-btn"
-                onclick="selectCategory('cultura', this)">
-                <i class="bi bi-building"></i> Cultura
-            </button>
-
-            <button class="category-btn"
-                onclick="selectCategory('espectaculos', this)">
-                <i class="bi bi-stars"></i> Espectáculos
-            </button>
-
-        </div>
-
-
-        <!-- TARJETAS -->
-
-        <div class="row g-4" id="eventList">
-
-            <!-- EVENTO 1 -->
-
-            <div class="col-md-6 col-lg-4 event-item"
-                data-category="musica"
-                data-name="concierto musica">
-
-                <div class="card event-card">
-
-                    <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=85"
+                    <img
+                        src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=85"
+                        class="card-img-top"
                         alt="Concierto musical">
 
                     <div class="card-body">
+                        <span class="badge bg-success mb-2">Música</span>
 
-                        <span class="event-category">MÚSICA</span>
-
-                        <h5>Conciertos en vivo</h5>
-
-                        <p class="event-info">
-                            <i class="bi bi-geo-alt"></i>
-                            Recintos y auditorios
-                        </p>
-
-                        <p class="event-info">
-                            <i class="bi bi-calendar3"></i>
-                            Próximas fechas (ejemplo)
-                        </p>
+                        <h4 class="fw-bold">Conciertos en vivo</h4>
 
                         <p class="text-secondary">
-                            Encuentra estacionamientos cerca de tus conciertos favoritos.
+                            Encuentra opciones de estacionamiento cerca de
+                            auditorios, arenas y recintos musicales.
                         </p>
 
-                        <a href="buscar.html"
-                            class="btn btn-parkly w-100">
+                        <a href="buscar.html" class="btn btn-parkly w-100">
                             Buscar estacionamiento
                         </a>
-
                     </div>
+
                 </div>
             </div>
 
+            <!-- DEPORTES -->
+            <div class="col-md-6 col-lg-4 evento-card"
+                 data-categoria="deportes"
+                 data-nombre="Partidos de fútbol"
+                 data-ubicacion="Estadios deportivos">
 
-            <!-- EVENTO 2 -->
+                <div class="card parking-card h-100">
 
-            <div class="col-md-6 col-lg-4 event-item"
-                data-category="deportes"
-                data-name="futbol partidos estadio">
-
-                <div class="card event-card">
-
-                    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=85"
-                        alt="Partido de fútbol">
+                    <img
+                        src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=85"
+                        class="card-img-top"
+                        alt="Estadio de fútbol">
 
                     <div class="card-body">
+                        <span class="badge bg-primary mb-2">Deportes</span>
 
-                        <span class="event-category">DEPORTES</span>
-
-                        <h5>Partidos de fútbol</h5>
-
-                        <p class="event-info">
-                            <i class="bi bi-geo-alt"></i>
-                            Estadios deportivos
-                        </p>
-
-                        <p class="event-info">
-                            <i class="bi bi-calendar3"></i>
-                            Calendario deportivo (ejemplo)
-                        </p>
+                        <h4 class="fw-bold">Partidos de fútbol</h4>
 
                         <p class="text-secondary">
-                            Planea tu llegada al estadio y localiza opciones cercanas.
+                            Planea tu llegada al estadio y consulta alternativas
+                            para dejar tu automóvil.
                         </p>
 
-                        <a href="buscar.html"
-                            class="btn btn-parkly w-100">
+                        <a href="buscar.html" class="btn btn-parkly w-100">
                             Buscar estacionamiento
                         </a>
-
                     </div>
+
                 </div>
             </div>
 
+            <!-- CULTURA -->
+            <div class="col-md-6 col-lg-4 evento-card"
+                 data-categoria="cultura"
+                 data-nombre="Exposiciones y museos"
+                 data-ubicacion="Museos y centros culturales">
 
-            <!-- EVENTO 3 -->
+                <div class="card parking-card h-100">
 
-            <div class="col-md-6 col-lg-4 event-item"
-                data-category="cultura"
-                data-name="museos exposiciones cultura">
-
-                <div class="card event-card">
-
-                    <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=800&q=85"
-                        alt="Exposición cultural">
+                    <img
+                        src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=800&q=85"
+                        class="card-img-top"
+                        alt="Exposición de arte">
 
                     <div class="card-body">
+                        <span class="badge bg-success mb-2">Cultura</span>
 
-                        <span class="event-category">CULTURA</span>
-
-                        <h5>Exposiciones y museos</h5>
-
-                        <p class="event-info">
-                            <i class="bi bi-geo-alt"></i>
-                            Museos y centros culturales
-                        </p>
-
-                        <p class="event-info">
-                            <i class="bi bi-calendar3"></i>
-                            Fechas por consultar
-                        </p>
+                        <h4 class="fw-bold">Exposiciones y museos</h4>
 
                         <p class="text-secondary">
-                            Descubre opciones para visitar espacios culturales.
+                            Descubre opciones cercanas a museos, galerías
+                            y centros culturales.
                         </p>
 
-                        <a href="buscar.html"
-                            class="btn btn-parkly w-100">
+                        <a href="buscar.html" class="btn btn-parkly w-100">
                             Buscar estacionamiento
                         </a>
-
                     </div>
+
                 </div>
             </div>
 
+            <!-- ESPECTÁCULOS -->
+            <div class="col-md-6 col-lg-4 evento-card"
+                 data-categoria="espectaculos"
+                 data-nombre="Teatro y espectáculos"
+                 data-ubicacion="Teatros y auditorios">
 
-            <!-- EVENTO 4 -->
+                <div class="card parking-card h-100">
 
-            <div class="col-md-6 col-lg-4 event-item"
-                data-category="espectaculos"
-                data-name="teatro espectaculos">
-
-                <div class="card event-card">
-
-                    <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=85"
-                        alt="Teatro y espectáculo">
+                    <img
+                        src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=85"
+                        class="card-img-top"
+                        alt="Escenario de teatro">
 
                     <div class="card-body">
+                        <span class="badge bg-primary mb-2">Espectáculos</span>
 
-                        <span class="event-category">ESPECTÁCULOS</span>
-
-                        <h5>Teatro y espectáculos</h5>
-
-                        <p class="event-info">
-                            <i class="bi bi-geo-alt"></i>
-                            Teatros y foros
-                        </p>
-
-                        <p class="event-info">
-                            <i class="bi bi-calendar3"></i>
-                            Próximas presentaciones
-                        </p>
+                        <h4 class="fw-bold">Teatro y espectáculos</h4>
 
                         <p class="text-secondary">
-                            Organiza tu visita y consulta estacionamientos cercanos.
+                            Organiza tu visita a obras de teatro,
+                            musicales y presentaciones.
                         </p>
 
-                        <a href="buscar.html"
-                            class="btn btn-parkly w-100">
+                        <a href="buscar.html" class="btn btn-parkly w-100">
                             Buscar estacionamiento
                         </a>
-
                     </div>
+
                 </div>
             </div>
 
+            <!-- AUTOMOVILISMO -->
+            <div class="col-md-6 col-lg-4 evento-card"
+                 data-categoria="deportes"
+                 data-nombre="Automovilismo y carreras"
+                 data-ubicacion="Autódromos y circuitos">
 
-            <!-- EVENTO 5 -->
+                <div class="card parking-card h-100">
 
-            <div class="col-md-6 col-lg-4 event-item"
-                data-category="deportes"
-                data-name="formula 1 automovilismo carreras">
-
-                <div class="card event-card">
-
-                    <img src="https://images.unsplash.com/photo-1504707748692-419802cf939d?auto=format&fit=crop&w=800&q=85"
-                        alt="Automovilismo">
+                    <img
+                        src="https://images.unsplash.com/photo-150 racing"
+                        class="card-img-top"
+                        alt="Evento de automovilismo">
 
                     <div class="card-body">
+                        <span class="badge bg-primary mb-2">Deportes</span>
 
-                        <span class="event-category">DEPORTES</span>
-
-                        <h5>Automovilismo y carreras</h5>
-
-                        <p class="event-info">
-                            <i class="bi bi-geo-alt"></i>
-                            Autódromos y circuitos
-                        </p>
-
-                        <p class="event-info">
-                            <i class="bi bi-calendar3"></i>
-                            Calendario por consultar
-                        </p>
+                        <h4 class="fw-bold">Automovilismo y carreras</h4>
 
                         <p class="text-secondary">
-                            Encuentra alternativas para llegar a eventos de motor.
+                            Planea tu llegada a circuitos y eventos
+                            relacionados con el automovilismo.
                         </p>
 
-                        <a href="buscar.html"
-                            class="btn btn-parkly w-100">
+                        <a href="buscar.html" class="btn btn-parkly w-100">
                             Buscar estacionamiento
                         </a>
-
                     </div>
+
                 </div>
             </div>
 
+            <!-- FESTIVALES -->
+            <div class="col-md-6 col-lg-4 evento-card"
+                 data-categoria="musica"
+                 data-nombre="Festivales musicales"
+                 data-ubicacion="Parques y recintos">
 
-            <!-- EVENTO 6 -->
+                <div class="card parking-card h-100">
 
-            <div class="col-md-6 col-lg-4 event-item"
-                data-category="musica"
-                data-name="festivales musica">
-
-                <div class="card event-card">
-
-                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=85"
-                        alt="Festival de música">
+                    <img
+                        src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=85"
+                        class="card-img-top"
+                        alt="Festival musical">
 
                     <div class="card-body">
+                        <span class="badge bg-success mb-2">Música</span>
 
-                        <span class="event-category">MÚSICA</span>
-
-                        <h5>Festivales musicales</h5>
-
-                        <p class="event-info">
-                            <i class="bi bi-geo-alt"></i>
-                            Parques y espacios abiertos
-                        </p>
-
-                        <p class="event-info">
-                            <i class="bi bi-calendar3"></i>
-                            Próximas ediciones
-                        </p>
+                        <h4 class="fw-bold">Festivales musicales</h4>
 
                         <p class="text-secondary">
-                            Planea tu llegada a festivales y eventos multitudinarios.
+                            Encuentra alternativas para asistir a festivales
+                            y eventos musicales.
                         </p>
 
-                        <a href="buscar.html"
-                            class="btn btn-parkly w-100">
+                        <a href="buscar.html" class="btn btn-parkly w-100">
                             Buscar estacionamiento
                         </a>
-
                     </div>
+
                 </div>
             </div>
 
         </div>
 
-        <div id="noEvents" class="alert alert-info mt-4 d-none">
+        <div id="sinEventos" class="alert alert-warning text-center mt-4 d-none">
             No encontramos eventos con esos criterios.
             Intenta cambiar tu búsqueda.
         </div>
 
-    </section>
+        <p class="text-secondary small text-center mt-4">
+            * Las categorías son ilustrativas y no representan una cartelera
+            de eventos actualizada.
+        </p>
 
+    </div>
+</section>
 
-    <!-- BENEFICIOS -->
+<!-- BENEFICIOS -->
+<section class="py-5 bg-light">
+    <div class="container">
 
-    <section class="container py-4">
-
-        <div class="text-center mb-4">
-
-            <h2 class="fw-bold">Planea antes de salir</h2>
-
+        <div class="text-center mb-5">
+            <h2 class="section-title">Planea tu llegada con PARKLY</h2>
             <p class="text-secondary">
-                PARKLY te ayuda a organizar mejor tus visitas.
+                Organiza tu estacionamiento antes de salir.
             </p>
-
         </div>
 
-        <div class="row g-4">
+        <div class="row g-4 text-center">
 
             <div class="col-md-4">
-                <div class="benefit-card">
-
-                    <div class="benefit-icon">
-                        <i class="bi bi-geo-alt"></i>
-                    </div>
-
-                    <h5>Ubicación cercana</h5>
-
-                    <p>
-                        Consulta alternativas de estacionamiento
-                        alrededor del lugar de tu evento.
-                    </p>
-
-                </div>
+                <i class="bi bi-calendar-check display-4 text-success"></i>
+                <h5 class="fw-bold mt-3">Anticipa tu visita</h5>
+                <p class="text-secondary">
+                    Organiza dónde estacionarte antes de asistir a tu evento.
+                </p>
             </div>
 
             <div class="col-md-4">
-                <div class="benefit-card">
-
-                    <div class="benefit-icon">
-                        <i class="bi bi-cash-stack"></i>
-                    </div>
-
-                    <h5>Compara precios</h5>
-
-                    <p>
-                        Revisa las tarifas de diferentes opciones
-                        antes de elegir dónde estacionarte.
-                    </p>
-
-                </div>
+                <i class="bi bi-geo-alt display-4 text-success"></i>
+                <h5 class="fw-bold mt-3">Consulta ubicaciones</h5>
+                <p class="text-secondary">
+                    Explora alternativas de estacionamiento cercanas a tu destino.
+                </p>
             </div>
 
             <div class="col-md-4">
-                <div class="benefit-card">
-
-                    <div class="benefit-icon">
-                        <i class="bi bi-calendar-check"></i>
-                    </div>
-
-                    <h5>Organiza tu visita</h5>
-
-                    <p>
-                        Consulta las opciones con anticipación
-                        y solicita una reservación.
-                    </p>
-
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CTA -->
-
-    <section class="container py-4">
-
-        <div class="cta text-center">
-
-            <h2 class="fw-bold">Tu evento comienza desde el camino.</h2>
-
-            <p class="mt-3 mb-4">
-                Encuentra dónde estacionarte y disfruta tu próxima salida.
-            </p>
-
-            <a href="buscar.html" class="btn btn-light btn-lg fw-bold">
-                Buscar estacionamiento
-                <i class="bi bi-arrow-right"></i>
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <div class="container">
-
-            <div class="row g-4">
-
-                <div class="col-md-4">
-
-                    <h3 class="fw-bold">
-                        <i class="bi bi-p-circle-fill"></i> PARKLY
-                    </h3>
-
-                    <p>
-                        Encuentra tu lugar, disfruta tu destino.
-                        Hacemos más sencilla la búsqueda de estacionamientos.
-                    </p>
-
-                </div>
-
-                <div class="col-md-4">
-
-                    <h5 class="fw-bold">Explora</h5>
-
-                    <p><a href="index.html">Inicio</a></p>
-                    <p><a href="buscar.html">Buscar</a></p>
-                    <p><a href="eventos.html">Eventos</a></p>
-
-                </div>
-
-                <div class="col-md-4">
-
-                    <h5 class="fw-bold">Más información</h5>
-
-                    <p><a href="comparar.html">Comparar</a></p>
-                    <p><a href="estacionamientos.html">Estacionamientos</a></p>
-
-                </div>
-
-            </div>
-
-            <hr class="border-secondary">
-
-            <div class="text-center">
-                <p class="mb-0">
-                    © 2026 PARKLY. Proyecto académico.
-                    Todos los derechos reservados.
+                <i class="bi bi-car-front display-4 text-success"></i>
+                <h5 class="fw-bold mt-3">Viaja con tranquilidad</h5>
+                <p class="text-secondary">
+                    Compara opciones y organiza mejor tu tiempo.
                 </p>
             </div>
 
         </div>
+    </div>
+</section>
 
-    </footer>
+<!-- CTA -->
+<section class="py-5 text-center">
+    <div class="container">
 
+        <h2 class="section-title">¿Ya sabes a dónde vas?</h2>
 
-    <!-- JAVASCRIPT BOOTSTRAP -->
+        <p class="text-secondary mt-3">
+            Encuentra un estacionamiento para tu próximo destino.
+        </p>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <a href="buscar.html" class="btn btn-parkly mt-2">
+            Buscar estacionamiento
+            <i class="bi bi-arrow-right"></i>
+        </a>
 
+    </div>
+</section>
 
-    <!-- FUNCIONES JAVASCRIPT -->
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
 
-    <script>
+        <div class="row">
 
-        let selectedCategory = "todos";
+            <div class="col-md-6">
+                <h3 class="fw-bold">PARKLY</h3>
+                <p>Tu espacio, más fácil.</p>
+            </div>
 
-        function filterEvents() {
+            <div class="col-md-6 text-md-end">
+                <a href="index.html">Inicio</a>
+                <a href="buscar.html">Buscar</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="comparar.html">Comparar</a>
+                <a href="estacionamientos.html">Estacionamientos</a>
+            </div>
 
-            const search = document.getElementById("eventSearch")
-                .value.toLowerCase().trim();
+        </div>
 
-            const category = document.getElementById("eventCategory").value;
+        <hr>
 
-            const cards = document.querySelectorAll(".event-item");
+        <p class="text-center small mb-0">
+            © 2026 PARKLY. Proyecto académico.
+        </p>
 
-            let visible = 0;
+    </div>
+</footer>
 
-            cards.forEach(card => {
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-                const name = card.dataset.name;
-                const cardCategory = card.dataset.category;
-
-                const matchesSearch =
-                    search === "" || name.includes(search);
-
-                const matchesCategory =
-                    category === "todos" || cardCategory === category;
-
-                const matchesButton =
-                    selectedCategory === "todos" ||
-                    cardCategory === selectedCategory;
-
-                const show =
-                    matchesSearch && matchesCategory && matchesButton;
-
-                card.classList.toggle("d-none", !show);
-
-                if (show) visible++;
-
-            });
-
-            document.getElementById("noEvents").classList.toggle(
-                "d-none", visible !== 0
-            );
-
-        }
-
-
-        function selectCategory(category, button) {
-
-            selectedCategory = category;
-
-            document.querySelectorAll(".category-btn").forEach(btn => {
-                btn.classList.remove("active");
-            });
-
-            button.classList.add("active");
-
-            document.getElementById("eventCategory").value = category;
-
-            filterEvents();
-
-        }
-
-
-        document.getElementById("eventSearch").addEventListener(
-            "input", filterEvents
-        );
-
-        document.getElementById("eventCategory").addEventListener(
-            "change", function() {
-
-                selectedCategory = "todos";
-
-                document.querySelectorAll(".category-btn").forEach(btn => {
-                    btn.classList.remove("active");
-                });
-
-                document.querySelector(".category-btn").classList.add("active");
-
-                filterEvents();
-
-            }
-        );
-
-        document.getElementById("eventDate").addEventListener(
-            "change", function() {
-                alert("La selección de fechas es una demostración. No hay un calendario real de eventos conectado.");
-            }
-        );
-
-    </script>
+<!-- JavaScript externo -->
+<script src="js/script.js"></script>
 
 </body>
 </html>
