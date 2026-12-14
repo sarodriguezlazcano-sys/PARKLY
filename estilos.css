@@ -1,0 +1,559 @@
+/* =========================================
+   PARKLY - HOJA DE ESTILOS PRINCIPAL
+   HTML5 + CSS3 + Bootstrap 5.3.3
+========================================= */
+
+/* 1. VARIABLES Y CONFIGURACIÓN GENERAL */
+
+:root {
+    --verde: #39865D;
+    --verde-oscuro: #246344;
+    --verde-claro: #E4F2E9;
+    --azul: #142B45;
+    --azul-claro: #E5F0F8;
+    --fondo: #F6F9F7;
+    --blanco: #FFFFFF;
+    --gris: #6C757D;
+    --texto: #263238;
+    --sombra: 0 5px 20px rgba(20, 43, 69, 0.09);
+    --radio: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    margin: 0;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* 2. BARRA DE NAVEGACIÓN */
+
+.navbar {
+    background-color: var(--azul);
+    padding: 15px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+    color: var(--blanco);
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+}
+
+.navbar-brand:hover {
+    color: var(--verde-claro);
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    margin-left: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #8ED6AA;
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* 3. BOTONES */
+
+.btn-parkly {
+    background-color: var(--verde);
+    color: var(--blanco);
+    border: 2px solid var(--verde);
+    border-radius: 9px;
+    padding: 11px 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-parkly:hover {
+    background-color: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+    color: var(--blanco);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
+}
+
+.btn-outline-parkly {
+    color: var(--verde);
+    border: 2px solid var(--verde);
+    border-radius: 9px;
+    padding: 10px 22px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-outline-parkly:hover {
+    background-color: var(--verde);
+    color: var(--blanco);
+}
+
+
+/* 4. PORTADAS PRINCIPALES */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        rgba(20, 43, 69, 0.96),
+        rgba(57, 134, 93, 0.88)
+    );
+    color: var(--blanco);
+    padding: 95px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.hero .tag {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: var(--blanco);
+}
+
+
+/* 5. TÍTULOS Y ETIQUETAS */
+
+.section-title {
+    color: var(--azul);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background-color: var(--verde);
+    border-radius: 5px;
+    margin: 12px auto 0;
+}
+
+.tag {
+    display: inline-block;
+    background-color: var(--verde-claro);
+    color: var(--verde-oscuro);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+
+/* 6. SECCIONES DE BÚSQUEDA */
+
+.search-section {
+    background-color: var(--blanco);
+    padding: 35px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    margin-top: -35px;
+    position: relative;
+}
+
+.search-box {
+    background-color: var(--blanco);
+    padding: 25px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #D6E0DA;
+    border-radius: 8px;
+    padding: 11px 13px;
+    color: var(--texto);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 0.2rem rgba(57, 134, 93, 0.15);
+}
+
+.form-label {
+    color: var(--azul);
+}
+
+
+/* 7. TARJETAS DE ESTACIONAMIENTOS */
+
+.parking-card {
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    border: 1px solid #E7EEE9;
+    transition: all 0.3s ease;
+}
+
+.parking-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(20, 43, 69, 0.14);
+}
+
+.parking-card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+}
+
+.parking-card h5 {
+    color: var(--azul);
+}
+
+.parking-card p {
+    color: var(--gris);
+    margin-bottom: 10px;
+}
+
+.parking-card ul {
+    font-size: 0.9rem;
+    margin: 15px 0;
+}
+
+.parking-card li {
+    margin-bottom: 7px;
+}
+
+.parking-card li i {
+    color: var(--verde);
+    margin-right: 5px;
+}
+
+.price {
+    color: var(--verde-oscuro);
+    font-weight: 800;
+}
+
+.price small {
+    font-size: 0.8rem;
+    color: var(--gris);
+    font-weight: 400;
+}
+
+
+/* 8. TARJETAS DE EVENTOS */
+
+.evento-card {
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: all 0.3s ease;
+    border: 1px solid #E7EEE9;
+}
+
+.evento-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(20, 43, 69, 0.14);
+}
+
+.evento-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.evento-card h5 {
+    color: var(--azul);
+    font-weight: 700;
+}
+
+
+/* 9. TARJETAS DE BENEFICIOS */
+
+.feature-card {
+    background-color: var(--blanco);
+    padding: 30px 22px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    border: 1px solid #E7EEE9;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card i {
+    color: var(--verde);
+}
+
+.feature-card h5,
+.feature-card h3 {
+    color: var(--azul);
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: var(--gris);
+    margin-bottom: 0;
+}
+
+
+/* 10. CARRUSEL */
+
+.carousel {
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+.carousel-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.carousel-caption {
+    background-color: rgba(20, 43, 69, 0.72);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(20, 43, 69, 0.6);
+    border-radius: 50%;
+    padding: 20px;
+}
+
+
+/* 11. FORMULARIO DE RESERVACIÓN */
+
+.reservation-section {
+    background-color: var(--azul-claro);
+}
+
+.reservation-box {
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+    padding: 35px;
+    box-shadow: var(--sombra);
+}
+
+.reservation-box label {
+    color: var(--azul);
+}
+
+.reservation-box .btn-parkly {
+    padding: 13px;
+}
+
+#mensajeExito {
+    border-radius: 10px;
+    border-left: 5px solid var(--verde);
+}
+
+
+/* 12. TABLA COMPARATIVA */
+
+.table {
+    background-color: var(--blanco);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+.table th {
+    color: var(--azul);
+    font-weight: 700;
+}
+
+.table td {
+    color: var(--texto);
+}
+
+.table-dark {
+    background-color: var(--azul) !important;
+    color: var(--blanco) !important;
+}
+
+.table-success {
+    background-color: var(--verde-claro) !important;
+}
+
+.table-primary {
+    background-color: var(--azul-claro) !important;
+}
+
+
+/* 13. FILTROS Y RESULTADOS */
+
+.filtros {
+    background-color: var(--blanco);
+    padding: 25px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.filtro-servicio {
+    accent-color: var(--verde);
+}
+
+.form-check-input:checked {
+    background-color: var(--verde);
+    border-color: var(--verde);
+}
+
+#contadorResultados {
+    color: var(--azul);
+    font-weight: 700;
+}
+
+#sinResultados,
+#sinEventos {
+    text-align: center;
+    padding: 30px;
+    color: var(--gris);
+    background-color: var(--blanco);
+    border-radius: var(--radio);
+}
+
+
+/* 14. PIE DE PÁGINA */
+
+.footer {
+    background-color: var(--azul);
+    color: var(--blanco);
+    margin-top: 30px;
+}
+
+.footer h4 {
+    color: #8ED6AA;
+    letter-spacing: 2px;
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 8px;
+}
+
+
+/* 15. EFECTOS Y TRANSICIONES */
+
+button,
+a {
+    transition: all 0.25s ease;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #8ED6AA;
+    outline-offset: 3px;
+}
+
+
+/* 16. DISEÑO RESPONSIVO: TABLETS */
+
+@media (max-width: 991px) {
+
+    .hero {
+        padding: 75px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .search-section {
+        margin-top: 0;
+    }
+
+}
+
+
+/* 17. DISEÑO RESPONSIVO: CELULARES */
+
+@media (max-width: 576px) {
+
+    body {
+        font-size: 0.95rem;
+    }
+
+    .hero {
+        padding: 60px 18px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+
+    .search-section,
+    .search-box {
+        padding: 20px;
+    }
+
+    .reservation-box {
+        padding: 20px;
+    }
+
+    .parking-card img {
+        height: 200px;
+    }
+
+    .carousel-img {
+        height: 230px;
+    }
+
+    .feature-card {
+        padding: 24px 18px;
+    }
+
+    .table {
+        font-size: 0.85rem;
+    }
+
+    .btn-parkly {
+        padding: 10px 18px;
+    }
+
+}
